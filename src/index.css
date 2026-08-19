@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #10131f;
+  --ink-soft: #181d30;
+  --ink-line: #2a3049;
+  --paper: #eef1ef;
+  --card: #ffffff;
+  --line: #dfe4e0;
+  --muted: #667085;
+  --text: #141826;
+  --text-inverse: #eef1f6;
+  --muted-inverse: #a6adc4;
+  --gold: #d9a441;
+  --gold-deep: #b9822a;
+  --gold-soft: #f4e3bd;
+  --teal: #2e9c93;
+  --teal-soft: #d7ece9;
+  --font-display: 'Noto Kufi Arabic', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Kufi Arabic', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes draw-line {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  80% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.sig-line {
+  stroke: var(--gold);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.55;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: draw-line 1.8s ease forwards;
+}
+
+.sig-pulse {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  opacity: 0.55;
+  transform-origin: 80px 120px;
+  animation: pulse-ring 2.6s ease-out infinite;
+}
